@@ -5,52 +5,64 @@ is_logged_in();
 include '../../layouts/header.php';
 include '../../layouts/sidebar.php';
 
-// Ambil data penulis
+// Ambil data kategori
 $query = "SELECT * FROM kategori ORDER BY id_kategori DESC";
 $result = $db->query($query);
 ?>
 
-<div class="flex justify-between items-center mb-6">
-    <h1 class="text-2xl font-bold text-emerald-800">Manajemen kategori</h1>
-    <a href="tambah.php" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg shadow-md transition-all">
-        <i class="fa-solid fa-plus mr-2"></i> Tambah kategori
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+    <div>
+        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Manajemen Kategori</h1>
+        <p class="text-sm text-slate-500 mt-1">Klasifikasikan koleksi buku berdasarkan kelompok rak, bidang ilmu, atau segmen pembaca.</p>
+    </div>
+    <a href="tambah.php" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg shadow-indigo-600/20 transition-all active:scale-[0.98]">
+        <i class="fa-solid fa-plus text-xs"></i> Tambah Kategori
     </a>
 </div>
 
-<div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-    <table class="w-full text-left border-collapse">
-        <thead class="bg-emerald-50 text-emerald-800">
-            <tr>
-                <th class="px-6 py-4 font-bold uppercase text-sm">No</th>
-                <th class="px-6 py-4 font-bold uppercase text-sm">Nama kategori</th>
-                <th class="px-6 py-4 font-bold uppercase text-sm text-center">Aksi</th>
-            </tr>
-        </thead>
-        <tbody class="divide-y divide-gray-100">
-            <?php if ($result->num_rows > 0): ?>
-                <?php $no = 1; while($row = $result->fetch_assoc()): ?>
-                <tr class="hover:bg-gray-50 transition-colors">
-                    <td class="px-6 py-4 text-gray-600"><?= $no++; ?></td>
-                    <td class="px-6 py-4 font-medium text-gray-800"><?= $row['nama_kategori']; ?></td>
-                    <td class="px-6 py-4 text-center">
-                        <div class="flex justify-center gap-2">
-                            <a href="edit.php?id=<?= $row['id_kategori']; ?>" class="bg-blue-100 text-blue-600 px-3 py-1.5 rounded-md hover:bg-blue-200 transition-all">
-                                <i class="fa-solid fa-pen-to-square"></i>
-                            </a>
-                            <a href="hapus.php?id=<?= $row['id_kategori']; ?>" onclick="return confirm('Yakin ingin menghapus kategori ini?')" class="bg-red-100 text-red-600 px-3 py-1.5 rounded-md hover:bg-red-200 transition-all">
-                                <i class="fa-solid fa-trash"></i>
-                            </a>
-                        </div>
-                    </td>
-                </tr>
-                <?php endwhile; ?>
-            <?php else: ?>
+<div class="bg-white rounded-2xl shadow-sm border border-slate-200/60 overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead class="bg-slate-50/70 border-b border-slate-100 text-slate-400 text-[11px] font-bold uppercase tracking-wider">
                 <tr>
-                    <td colspan="4" class="px-6 py-10 text-center text-gray-400 italic">Belum ada data kategori.</td>
+                    <th class="px-6 py-4 w-20 text-center">No</th>
+                    <th class="px-6 py-4">Nama Kategori Buku</th>
+                    <th class="px-6 py-4 text-center w-32">Aksi</th>
                 </tr>
-            <?php endif; ?>
-        </tbody>
-    </table>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-sm">
+                <?php if ($result->num_rows > 0): ?>
+                    <?php $no = 1; while($row = $result->fetch_assoc()): ?>
+                    <tr class="hover:bg-slate-50/40 transition-colors">
+                        <td class="px-6 py-4 text-center font-medium text-slate-400 text-xs"><?= $no++; ?></td>
+                        <td class="px-6 py-4">
+                            <span class="font-semibold text-slate-800 bg-slate-50 border border-slate-200/40 px-3 py-1.5 rounded-xl text-xs inline-block">
+                                <?= $row['nama_kategori']; ?>
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <div class="flex justify-center gap-1.5">
+                                <a href="edit.php?id=<?= $row['id_kategori']; ?>" class="p-2 bg-slate-50 text-slate-600 rounded-lg border border-slate-200 hover:bg-indigo-50 hover:text-indigo-600 hover:border-indigo-200 transition-all" title="Edit">
+                                    <i class="fa-solid fa-pen-to-square text-xs"></i>
+                                </a>
+                                <a href="hapus.php?id=<?= $row['id_kategori']; ?>" onclick="return confirm('Yakin ingin menghapus kategori ini?')" class="p-2 bg-slate-50 text-slate-600 rounded-lg border border-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 transition-all" title="Hapus">
+                                    <i class="fa-solid fa-trash text-xs"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    <?php endwhile; ?>
+                <?php else: ?>
+                    <tr>
+                        <td colspan="3" class="px-6 py-12 text-center text-slate-400 italic bg-slate-50/10">
+                            <i class="fa-solid fa-tags block text-2xl text-slate-300 mb-2"></i>
+                            Belum ada entitas kategori terdaftar.
+                        </td>
+                    </tr>
+                <?php endif; ?>
+            </tbody>
+        </table>
+    </div>
 </div>
 
 <?php 

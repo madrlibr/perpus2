@@ -78,7 +78,7 @@ include '../../layouts/sidebar.php';
         </div>
         
         <div class="md:col-span-2 flex gap-3 pt-4">
-            <button type="submit" name="submit" class="bg-emerald-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-emerald-700 shadow-lg shadow-emerald-200 transition-all">Simpan Perubahan</button>
+            <button type="submit" name="submit" class="bg-indigo-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-emerald-700 shadow-lg shadow-emerald-200 transition-all">Simpan Perubahan</button>
             <a href="index.php" class="bg-gray-100 text-gray-600 px-8 py-3 rounded-xl font-bold hover:bg-gray-200 transition-all text-center">Batal</a>
         </div>
     </form>

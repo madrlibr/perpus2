@@ -16,15 +16,15 @@ $result = $db->query($query);
 ?>
 
 <div class="flex justify-between items-center mb-6">
-    <h1 class="text-2xl font-bold text-emerald-800">Transaksi Peminjaman</h1>
-    <a href="tambah.php" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl shadow-lg shadow-emerald-200 transition-all">
+    <h1 class="text-2xl font-bold text-indigo-800">Transaksi Peminjaman</h1>
+    <a href="tambah.php" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-xl shadow-lg shadow-indigo-200 transition-all">
         <i class="fa-solid fa-hand-holding-hand mr-2"></i> Pinjam Buku Baru
     </a>
 </div>
 
 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
     <table class="w-full text-left border-collapse">
-        <thead class="bg-emerald-50 text-emerald-800">
+        <thead class="bg-indigo-50 text-indigo-800">
             <tr>
                 <th class="px-6 py-4 font-bold uppercase text-xs">Peminjam</th>
                 <th class="px-6 py-4 font-bold uppercase text-xs">Judul Buku</th>
@@ -37,19 +37,19 @@ $result = $db->query($query);
         <tbody class="divide-y divide-gray-100">
             <?php if ($result->num_rows > 0): ?>
                 <?php while($row = $result->fetch_assoc()): ?>
-                <tr class="hover:bg-emerald-50/30 transition-colors">
+                <tr class="hover:bg-indigo-50/30 transition-colors">
                     <td class="px-6 py-4 font-semibold text-gray-800"><?= $row['nama_anggota']; ?></td>
                     <td class="px-6 py-4 text-sm text-gray-600"><?= $row['judul']; ?></td>
                     <td class="px-6 py-4 text-center text-sm"><?= date('d/m/Y', strtotime($row['tanggal_pinjam'])); ?></td>
                     <td class="px-6 py-4 text-center text-sm"><?= date('d/m/Y', strtotime($row['tanggal_kembali'])); ?></td>
                     <td class="px-6 py-4 text-center">
-                        <span class="px-3 py-1 rounded-full text-xs font-bold <?= $row['status'] == 'pinjam' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700' ?>">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold <?= $row['status'] == 'pinjam' ? 'bg-amber-100 text-amber-700' : 'bg-indigo-100 text-indigo-700' ?>">
                             <?= ucfirst($row['status']); ?>
                         </span>
                     </td>
                     <td class="px-6 py-4 text-center">
                         <?php if($row['status'] == 'pinjam'): ?>
-                            <a href="../pengembalian/kembali.php?id=<?= $row['id_peminjaman']; ?>" class="bg-emerald-100 text-emerald-600 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-emerald-200 transition-all">
+                            <a href="../pengembalian/kembali.php?id=<?= $row['id_peminjaman']; ?>" class="bg-indigo-100 text-indigo-600 px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-indigo-200 transition-all">
                                 <i class="fa-solid fa-rotate-left mr-1"></i> Kembalikan
                             </a>
                         <?php else: ?>

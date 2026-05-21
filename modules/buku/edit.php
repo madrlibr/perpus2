@@ -41,68 +41,74 @@ include '../../layouts/header.php';
 include '../../layouts/sidebar.php';
 ?>
 
-<div class="max-w-4xl bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
-    <div class="flex items-center gap-3 mb-6 text-amber-600">
-        <i class="fa-solid fa-book-medical text-2xl"></i>
-        <h1 class="text-xl font-bold text-emerald-800">Edit Data Buku</h1>
-    </div>
-    
-    <form action="" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="md:col-span-2">
-            <label class="block text-gray-700 text-sm font-bold mb-2">Judul Buku</label>
+<div class="mb-6">
+    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Edit Data Buku</h1>
+    <p class="text-sm text-slate-500 mt-1">Perbarui rincian metadata informasi pustaka buku.</p>
+</div>
+
+<div class="max-w-3xl bg-white p-8 rounded-2xl shadow-sm border border-slate-200/60">
+    <form action="" method="POST" class="space-y-6">
+        <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">Judul Buku</label>
             <input type="text" name="judul" value="<?= $data['judul'] ?>" required
-                class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-500 transition-all">
+                class="w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all">
         </div>
 
-        <div>
-            <label class="block text-gray-700 text-sm font-bold mb-2">Kategori</label>
-            <select name="id_kategori" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-500 transition-all">
-                <?php while($k = $kategori_list->fetch_assoc()): ?>
-                    <option value="<?= $k['id_kategori'] ?>" <?= $k['id_kategori'] == $data['id_kategori'] ? 'selected' : '' ?>>
-                        <?= $k['nama_kategori'] ?>
-                    </option>
-                <?php endwhile; ?>
-            </select>
-        </div>
-
-        <div>
-            <label class="block text-gray-700 text-sm font-bold mb-2">Penulis</label>
-            <select name="id_penulis" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-500 transition-all">
-                <?php while($p = $penulis_list->fetch_assoc()): ?>
-                    <option value="<?= $p['id_penulis'] ?>" <?= $p['id_penulis'] == $data['id_penulis'] ? 'selected' : '' ?>>
-                        <?= $p['nama_penulis'] ?>
-                    </option>
-                <?php endwhile; ?>
-            </select>
-        </div>
-
-        <div>
-            <label class="block text-gray-700 text-sm font-bold mb-2">Penerbit</label>
-            <select name="id_penerbit" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-500 transition-all">
-                <?php while($pb = $penerbit_list->fetch_assoc()): ?>
-                    <option value="<?= $pb['id_penerbit'] ?>" <?= $pb['id_penerbit'] == $data['id_penerbit'] ? 'selected' : '' ?>>
-                        <?= $pb['nama_penerbit'] ?>
-                    </option>
-                <?php endwhile; ?>
-            </select>
-        </div>
-
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div>
-                <label class="block text-gray-700 text-sm font-bold mb-2">Tahun Terbit</label>
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">Kategori</label>
+                <select name="id_kategori" required class="w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all">
+                    <?php while($k = $kategori_list->fetch_assoc()): ?>
+                        <option value="<?= $k['id_kategori'] ?>" <?= $k['id_kategori'] == $data['id_kategori'] ? 'selected' : '' ?>>
+                            <?= $k['nama_kategori'] ?>
+                        </option>
+                    <?php endwhile; ?>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">Penulis</label>
+                <select name="id_penulis" required class="w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all">
+                    <?php while($p = $penulis_list->fetch_assoc()): ?>
+                        <option value="<?= $p['id_penulis'] ?>" <?= $p['id_penulis'] == $data['id_penulis'] ? 'selected' : '' ?>>
+                            <?= $p['nama_penulis'] ?>
+                        </option>
+                    <?php endwhile; ?>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">Penerbit</label>
+                <select name="id_penerbit" required class="w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all">
+                    <?php while($pb = $penerbit_list->fetch_assoc()): ?>
+                        <option value="<?= $pb['id_penerbit'] ?>" <?= $pb['id_penerbit'] == $data['id_penerbit'] ? 'selected' : '' ?>>
+                            <?= $pb['nama_penerbit'] ?>
+                        </option>
+                    <?php endwhile; ?>
+                </select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-5 max-w-md">
+            <div>
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">Tahun Terbit</label>
                 <input type="number" name="tahun_terbit" value="<?= $data['tahun_terbit'] ?>" required
-                    class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-500 transition-all">
+                    class="w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all">
             </div>
             <div>
-                <label class="block text-gray-700 text-sm font-bold mb-2">Stok</label>
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">Stok Koleksi</label>
                 <input type="number" name="stok" value="<?= $data['stok'] ?>" required
-                    class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:border-emerald-500 transition-all">
+                    class="w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all">
             </div>
         </div>
         
-        <div class="md:col-span-2 flex gap-3 pt-4">
-            <button type="submit" name="submit" class="bg-emerald-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-emerald-700 shadow-lg shadow-emerald-200 transition-all">Update Buku</button>
-            <a href="index.php" class="bg-gray-100 text-gray-600 px-8 py-3 rounded-xl font-bold hover:bg-gray-200 transition-all text-center">Batal</a>
+        <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <button type="submit" name="submit" class="bg-indigo-600 text-white text-sm font-semibold px-6 py-2.5 rounded-xl hover:bg-indigo-700 shadow-lg shadow-indigo-600/20 transition-all active:scale-[0.98]">
+                Update Perubahan
+            </button>
+            <a href="index.php" class="bg-slate-100 text-slate-600 text-sm font-semibold px-6 py-2.5 rounded-xl hover:bg-slate-200 transition-all">
+                Batal
+            </a>
         </div>
     </form>
 </div>

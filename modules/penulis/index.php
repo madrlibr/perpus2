@@ -11,49 +11,59 @@ $query = "SELECT * FROM penulis ORDER BY id_penulis DESC";
 $result = $db->query($query);
 ?>
 
-<div class="flex justify-between items-center mb-6">
-    <h1 class="text-2xl font-bold text-emerald-800">Manajemen Penulis</h1>
-    <a href="tambah.php" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg shadow-md transition-all">
-        <i class="fa-solid fa-plus mr-2"></i> Tambah Penulis
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+    <div>
+        <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Manajemen Penulis</h1>
+        <p class="text-sm text-slate-500 mt-1">Kelola data kreator, kontributor literatur, beserta ringkasan rekam jejak (bio).</p>
+    </div>
+    <a href="tambah.php" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg shadow-indigo-600/20 transition-all active:scale-[0.98]">
+        <i class="fa-solid fa-plus text-xs"></i> Tambah Penulis
     </a>
 </div>
 
-<div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-    <table class="w-full text-left border-collapse">
-        <thead class="bg-emerald-50 text-emerald-800">
-            <tr>
-                <th class="px-6 py-4 font-bold uppercase text-sm">No</th>
-                <th class="px-6 py-4 font-bold uppercase text-sm">Nama Penulis</th>
-                <th class="px-6 py-4 font-bold uppercase text-sm">Bio</th>
-                <th class="px-6 py-4 font-bold uppercase text-sm text-center">Aksi</th>
-            </tr>
-        </thead>
-        <tbody class="divide-y divide-gray-100">
-            <?php if ($result->num_rows > 0): ?>
-                <?php $no = 1; while($row = $result->fetch_assoc()): ?>
-                <tr class="hover:bg-gray-50 transition-colors">
-                    <td class="px-6 py-4 text-gray-600"><?= $no++; ?></td>
-                    <td class="px-6 py-4 font-medium text-gray-800"><?= $row['nama_penulis']; ?></td>
-                    <td class="px-6 py-4 text-gray-500 text-sm"><?= $row['bio'] ?: '-'; ?></td>
-                    <td class="px-6 py-4 text-center">
-                        <div class="flex justify-center gap-2">
-                            <a href="edit.php?id=<?= $row['id_penulis']; ?>" class="bg-blue-100 text-blue-600 px-3 py-1.5 rounded-md hover:bg-blue-200 transition-all">
-                                <i class="fa-solid fa-pen-to-square"></i>
-                            </a>
-                            <a href="hapus.php?id=<?= $row['id_penulis']; ?>" onclick="return confirm('Yakin ingin menghapus penulis ini?')" class="bg-red-100 text-red-600 px-3 py-1.5 rounded-md hover:bg-red-200 transition-all">
-                                <i class="fa-solid fa-trash"></i>
-                            </a>
-                        </div>
-                    </td>
-                </tr>
-                <?php endwhile; ?>
-            <?php else: ?>
+<div class="bg-white rounded-2xl shadow-sm border border-slate-200/60 overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead class="bg-slate-50/70 border-b border-slate-100 text-slate-400 text-[11px] font-bold uppercase tracking-wider">
                 <tr>
-                    <td colspan="4" class="px-6 py-10 text-center text-gray-400 italic">Belum ada data penulis.</td>
+                    <th class="px-6 py-4 w-16 text-center">No</th>
+                    <th class="px-6 py-4 w-64">Nama Penulis</th>
+                    <th class="px-6 py-4">Bio / Deskripsi</th>
+                    <th class="px-6 py-4 text-center w-32">Aksi</th>
                 </tr>
-            <?php endif; ?>
-        </tbody>
-    </table>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-sm">
+                <?php if ($result->num_rows > 0): ?>
+                    <?php $no = 1; while($row = $result->fetch_assoc()): ?>
+                    <tr class="hover:bg-slate-50/40 transition-colors">
+                        <td class="px-6 py-4 text-center font-medium text-slate-400 text-xs"><?= $no++; ?></td>
+                        <td class="px-6 py-4 font-semibold text-slate-800"><?= $row['nama_penulis']; ?></td>
+                        <td class="px-6 py-4 text-slate-500 font-medium max-w-sm truncate">
+                            <?= $row['bio'] ? $row['bio'] : '<span class="text-slate-300 italic font-normal text-xs">Tidak ada bio khusus</span>'; ?>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <div class="flex justify-center gap-1.5">
+                                <a href="edit.php?id=<?= $row['id_penulis']; ?>" class="p-2 bg-slate-50 text-slate-600 rounded-lg border border-slate-200 hover:bg-indigo-50 hover:text-indigo-600 hover:border-indigo-200 transition-all" title="Edit">
+                                    <i class="fa-solid fa-pen-to-square text-xs"></i>
+                                </a>
+                                <a href="hapus.php?id=<?= $row['id_penulis']; ?>" onclick="return confirm('Yakin ingin menghapus penulis ini?')" class="p-2 bg-slate-50 text-slate-600 rounded-lg border border-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 transition-all" title="Hapus">
+                                    <i class="fa-solid fa-trash text-xs"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    <?php endwhile; ?>
+                <?php else: ?>
+                    <tr>
+                        <td colspan="4" class="px-6 py-12 text-center text-slate-400 italic bg-slate-50/10">
+                            <i class="fa-solid fa-feather block text-2xl text-slate-300 mb-2"></i>
+                            Belum ada entitas penulis terdaftar.
+                        </td>
+                    </tr>
+                <?php endif; ?>
+            </tbody>
+        </table>
+    </div>
 </div>
 
 <?php 

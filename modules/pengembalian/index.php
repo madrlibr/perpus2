@@ -17,13 +17,13 @@ $result = $db->query($query);
 ?>
 
 <div class="mb-6">
-    <h1 class="text-2xl font-bold text-emerald-800">Riwayat Pengembalian</h1>
+    <h1 class="text-2xl font-bold text-indigo-800">Riwayat Pengembalian</h1>
     <p class="text-gray-500 text-sm">Daftar buku yang telah dikembalikan beserta catatan denda.</p>
 </div>
 
 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
     <table class="w-full text-left border-collapse">
-        <thead class="bg-emerald-50 text-emerald-800">
+        <thead class="bg-indigo-50 text-indigo-800">
             <tr>
                 <th class="px-6 py-4 font-bold uppercase text-xs">Peminjam</th>
                 <th class="px-6 py-4 font-bold uppercase text-xs">Judul Buku</th>
@@ -35,7 +35,7 @@ $result = $db->query($query);
         <tbody class="divide-y divide-gray-100">
             <?php if ($result->num_rows > 0): ?>
                 <?php while($row = $result->fetch_assoc()): ?>
-                <tr class="hover:bg-emerald-50/30 transition-colors">
+                <tr class="hover:bg-indigo-50/30 transition-colors">
                     <td class="px-6 py-4 font-semibold text-gray-800"><?= $row['nama_anggota']; ?></td>
                     <td class="px-6 py-4 text-sm text-gray-600"><?= $row['judul']; ?></td>
                     <td class="px-6 py-4 text-center text-sm text-red-500 font-medium">
@@ -45,11 +45,11 @@ $result = $db->query($query);
                         <?php if($row['denda'] > 0): ?>
                             <span class="text-red-600 font-bold">Rp <?= number_format($row['denda']); ?></span>
                         <?php else: ?>
-                            <span class="text-emerald-600">Tidak ada</span>
+                            <span class="text-indigo-600">Tidak ada</span>
                         <?php endif; ?>
                     </td>
                     <td class="px-6 py-4 text-center">
-                        <span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full text-xs font-bold">Selesai</span>
+                        <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-xs font-bold">Selesai</span>
                     </td>
                 </tr>
                 <?php endwhile; ?>

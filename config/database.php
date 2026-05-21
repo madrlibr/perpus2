@@ -1,7 +1,7 @@
 <?php
 $host     = "localhost";
 $username = "root";
-$password = ""; // Kosongkan jika menggunakan Laragon/XAMPP default
+$password = "Cons10DI"; // Kosongkan jika menggunakan Laragon/XAMPP default
 $database = "perpusj"; // Pastikan nama DB sesuai yang kamu buat di phpMyAdmin
 
 $db = new mysqli($host, $username, $password, $database);
